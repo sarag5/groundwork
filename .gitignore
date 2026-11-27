@@ -1,0 +1,8 @@
+# secrets and local state
+.env
+data/
+.mcp.json
+# system / tooling
+.DS_Store
+node_modules/
+*.tmp

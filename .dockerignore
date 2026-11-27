@@ -1,0 +1,7 @@
+.env
+.mcp.json
+data/
+mcp-server/
+README.md
+*.backup*
+.git

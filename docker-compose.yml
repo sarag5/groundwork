@@ -1,0 +1,23 @@
+# Groundwork on your own machine.
+#   docker compose up -d --build      then open http://localhost:8787
+# Claude connects to the MCP endpoint at http://localhost:8787/mcp (see README.md).
+services:
+  groundwork:
+    build: .
+    image: groundwork:latest
+    container_name: groundwork
+    restart: unless-stopped
+    ports:
+      # Only this computer can reach it. To use it from your phone on the same Wi-Fi,
+      # change to "8787:8787" (and keep MCP_TOKEN set).
+      - "127.0.0.1:8787:8787"
+    environment:
+      # Secret that Claude must send to use the MCP endpoint. Set it in .env (see .env.example).
+      MCP_TOKEN: ${MCP_TOKEN:?Set MCP_TOKEN in .env - see .env.example}
+      # Set to true when you serve Groundwork over HTTPS (e.g. behind a reverse proxy).
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - groundwork-data:/data
+
+volumes:
+  groundwork-data:
